@@ -4,7 +4,7 @@ from . import views
 urlpatterns = [
     path("", views.Home.as_view(), name="home"),
     path("about/", views.about, name="about"),
-    path('accounts/', include('djmongo.contrib.auth.urls')),
+    path('accounts/', include('django.contrib.auth.urls')),
     
     path("cats/", views.cat_index, name="cat-index"),
     path("cats/<int:cat_id>/", views.cat_detail, name="cat-detail"),
