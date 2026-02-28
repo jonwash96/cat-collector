@@ -164,7 +164,7 @@ nav li {
   font-size: var(--font-reg);
 }
 
-#logout-form button {
+form#logout-form button {
   text-decoration: none;
   color: var(--text-color);
   font-weight: 600;
@@ -176,7 +176,7 @@ nav li {
   font-family: inherit;
 }
 
-#logout-form button:hover {
+form#logout-form button:hover {
   color: var(--link-hover-color);
 }
 

@@ -1,7 +1,11 @@
 {% extends 'base.html' %} {% load static %}
 
 {% block head %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mc-datepicker/dist/mc-calendar.min.css" />
+<link rel="stylesheet" href="{% static 'css/mcdp.css' %}">
 <link rel="stylesheet" href="{% static 'css/cat-detail.css' %}" />
+<script src="https://cdn.jsdelivr.net/npm/mc-datepicker/dist/mc-calendar.min.js" />
+<script defer src="{% static 'js/cat-detail.js' %}"></script>
 {% endblock %}
 
 {% block content %}
@@ -36,6 +40,11 @@
 
         <h3>Add a Feeding</h3>
         <form action="{% url 'add-feeding' cat.id %}" method="post" class="subsection-content" autocomplete="off">
+            {% if cat.fed_for_today %}
+                <p class="fed">{{cat.name}} has been fed all their meals for today!</p>
+            {% else %}
+                <p class="unfed">{{cat.name}} might be hungry!</p>
+            {% endif %}
             {% csrf_token %}
             {{ feeding_form.as_p }}
             <button type="submit" class="btn submit">Add Feeding</button>

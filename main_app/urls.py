@@ -5,8 +5,10 @@ urlpatterns = [
     path("", views.Home.as_view(), name="home"),
     path("about/", views.about, name="about"),
     path('accounts/', include('django.contrib.auth.urls')),
+    path('accounts/sign-up', views.signup, name='sign-up'),
     
     path("cats/", views.cat_index, name="cat-index"),
+    path("cats/me", views.cat_index, name="my-cats"),
     path("cats/<int:cat_id>/", views.cat_detail, name="cat-detail"),
     path("cats/create/", views.CatCreate.as_view(), name="cat-create"),
     path("cats/<int:pk>/update/", views.CatUpdate.as_view(), name="cat-update"),
